@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shreya ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:100vw;height:100vh;overflow:hidden;font-family:'Montserrat',sans-serif}
+
+.page{
+  position:absolute;inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+.active{display:flex}
+
+/* PAGE 1 */
+#page1{
+  background:linear-gradient(135deg,#ff4d6d,#c77dff,#ff758f);
+  background-size:400% 400%;
+  animation:gradient 8s infinite;
+}
+@keyframes gradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+#question{
+  font-size:4rem;
+  color:white;
+  text-shadow:0 0 30px hotpink;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.1)}}
+
+.buttons{margin-top:40px;display:flex;gap:40px}
+button{
+  padding:18px 50px;
+  font-size:1.8rem;
+  border-radius:60px;
+  border:none;
+  font-weight:900;
+}
+#yesBtn{
+  background:linear-gradient(45deg,#ff4d6d,#ff85a1);
+  color:white;
+}
+#noBtn{
+  background:white;
+  color:#ff4d6d;
+  position:relative;
+}
+
+/* PAGE 2 */
+#page2{background:black}
+.big-gif{
+  position:absolute;
+  width:50vw;
+  opacity:.75;
+}
+#page2 h1{
+  z-index:5;
+  color:white;
+  font-size:3.5rem;
+  text-shadow:0 0 40px hotpink;
+}
+
+/* PAGE 3 */
+#page3{background:#ff85a1}
+#page3 h1{
+  font-family:'Pacifico',cursive;
+  font-size:5rem;
+  color:white;
+  text-shadow:0 0 30px #ff4d6d;
+}
+.heart{
+  position:absolute;
+  font-size:30px;
+  animation:float 4s ease-in-out infinite alternate;
+}
+@keyframes float{
+  from{transform:translateY(-40px)}
+  to{transform:translateY(40px)}
+}
+
+/* PAGE 4 – SLIDESHOW */
+#page4{
+  background:black;
+}
+.slideshow{
+  width:80vw;
+  max-width:400px;
+  height:60vh;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 0 40px hotpink;
+}
+.slideshow img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+.slideshow img.active{
+  opacity:1;
+}
+
+/* PAGE 5 – FIREWORKS */
+#page5{
+  background:black;
+}
+#page5 h1{
+  font-size:4rem;
+  color:#ff85a1;
+  text-shadow:0 0 40px #ff4d6d;
+  z-index:5;
+}
+
+/* FIRECRACKERS */
+.firework{
+  position:absolute;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  animation:explode 1.2s ease-out forwards;
+}
+@keyframes explode{
+  from{transform:scale(0)}
+  to{transform:translate(var(--x),var(--y)) scale(1);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div id="question">SHREYA, WILL YOU BE MY VALENTINE? ❤️</div>
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 💔</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <img class="big-gif" src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" style="left:0">
+  <img class="big-gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" style="right:0">
+  <h1>Look at us, SHREYA 💕</h1>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>You’ll Always Be Mine ❤️</h1>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <div class="slideshow">
+    <img src="photos/pic1.jpg" class="active">
+    <img src="photos/pic2.jpg">
+    <img src="photos/pic3.jpg">
+    <img src="photos/pic4.jpg">
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h1>Forever starts with us 💍✨</h1>
+</div>
+
+<script>
+let current=1;
+const total=5;
+const music=document.getElementById("music");
+
+function nextPage(){
+  if(current<total){
+    document.getElementById(`page${current}`).classList.remove("active");
+    current++;
+    document.getElementById(`page${current}`).classList.add("active");
+  }
+}
+
+/* YES FLOW */
+document.getElementById("yesBtn").onclick=()=>{
+  music.play();
+  nextPage();
+  setTimeout(nextPage,3000);
+  setTimeout(nextPage,6000);
+  setTimeout(nextPage,9000);
+};
+
+/* NO ESCAPE */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+  noBtn.style.left=Math.random()*70+"vw";
+  noBtn.style.top=Math.random()*70+"vh";
+});
+
+/* HEARTS PAGE 3 */
+for(let i=0;i<30;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.top=Math.random()*100+"vh";
+  document.getElementById("page3").appendChild(h);
+}
+
+/* SLIDESHOW */
+let slideIndex=0;
+const slides=document.querySelectorAll(".slideshow img");
+setInterval(()=>{
+  slides[slideIndex].classList.remove("active");
+  slideIndex=(slideIndex+1)%slides.length;
+  slides[slideIndex].classList.add("active");
+},2500);
+
+/* FIREWORKS PAGE 5 */
+setInterval(()=>{
+  if(current===5){
+    for(let i=0;i<40;i++){
+      const f=document.createElement("div");
+      f.className="firework";
+      f.style.left="50vw";
+      f.style.top="50vh";
+      f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+      f.style.setProperty("--x",(Math.random()*300-150)+"px");
+      f.style.setProperty("--y",(Math.random()*300-150)+"px");
+      document.body.appendChild(f);
+      setTimeout(()=>f.remove(),1200);
+    }
+  }
+},1200);
+</script>
+
+</body>
+</html>
